@@ -62,8 +62,11 @@ blocks = [('병의원·약국', 'hospital', names(CLINIC) + names(by['hospital']
           ('축제·공연', 'event', names(DATA.get('events') or [])),
           ('내주변할인', 'deal', names((DATA.get('deals') or {}).get('brands') or []))]
 
+# 지역명은 하드코딩하지 않고 index.html 의 <title>("인천 동구 생활정보 | …")에서 읽는다
+_m = re.search(r'<title>([^<|]+)', src)
+REGION = _m.group(1).replace('생활정보', '').strip() if _m else ''
 parts = ['<h2>대표 이름 전체 색인</h2>',
-         '<p class="note">안성시 사이트에 실제로 들어 있는 이름을 주제별로 모두 적었습니다. 제목을 누르면 그 목록으로 이동합니다.</p>']
+         f'<p class="note">{REGION} 사이트에 실제로 들어 있는 이름을 주제별로 모두 적었습니다. 제목을 누르면 그 목록으로 이동합니다.</p>']
 tot = 0
 for label, page, ns in blocks:
     seen = []
